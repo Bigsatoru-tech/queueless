@@ -75,3 +75,24 @@ em{font-style:normal;color:#2563ff}
 .ticket::after{right:-12px}
 .ticket .label{display:flex;justify-content:center;align-items:center;gap:8px;font:700 15px Roboto,Arial,sans-serif;letter-spacing:2px;padding-bottom:14px;border-bottom:2px dashed #ffffff66}
 .app .ticket strong{font:700 56px 'Arial Rounded MT Bold',Nunito,sans-serif;letter-spacing:4px;margin-top:10px}
+.row a{color:#111b45;text-decoration:none;font:700 14px 'Arial Rounded MT Bold',Nunito,sans-serif;cursor:pointer}
+.row a:hover{color:#2563ff}
+
+.stat{font:700 14px 'Arial Rounded MT Bold',Nunito,sans-serif;color:#6870a0;border-radius:18px;box-shadow:0 6px 18px #111a3e0f}
+.stat strong{font:700 30px 'Arial Rounded MT Bold',Nunito,sans-serif;color:#111b45}
+.stat i,.stat:nth-child(n) i{color:#fff;border-radius:16px;background:linear-gradient(135deg,#4f8bff,#1b2fa8);box-shadow:0 6px 14px #2563ff55}
+.stat:nth-child(2) i{background:linear-gradient(135deg,#a56bff,#4c1d95);box-shadow:0 6px 14px #7c3aed55}
+.stat:nth-child(3) i{background:linear-gradient(135deg,#38bdf8,#1d4ed8)}
+.stat:nth-child(4) i{background:linear-gradient(135deg,#2dd4a0,#047857);box-shadow:0 6px 14px #16a87055}
+
+.cols .box{border-radius:18px;box-shadow:0 6px 18px #111a3e0f}
+.actions button{margin-right:0}
+#q table{border-collapse:separate;border-spacing:0 8px}
+#q th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#8b91b5;border:0}
+#q td{background:#f6f7ff;border:0;font-family:Roboto,Arial,sans-serif}
+#q td:first-child{border-radius:12px 0 0 12px;font:700 17px 'Arial Rounded MT Bold',Nunito,sans-serif;color:#1d45d8}
+#q td:last-child{border-radius:0 12px 12px 0}
+#q tr:hover td{background:#e8edff}
+.pill.next{background:#2563ff;color:#fff}
+.pill.serving{background:#d9f6ea;color:#047857}
+.empty{text-align:center;color:#8b91b5;padding:40px 0}

@@ -17,9 +17,6 @@
     <button class="alt" onclick="share()">🔗 Share Queue Link</button>
   </div>
 </div>
-<div class="box"><h3>Queue Analytics (sample)</h3>
-  <svg viewBox="0 0 600 100" width="100%"><polyline fill="none" stroke="#2563ff" stroke-width="3" points="5,85 90,75 175,50 260,50 345,62 430,42 515,60 595,20"/></svg>
-</div>
 </main>
 <script src="app.js"></script>
 <script>
@@ -41,8 +38,8 @@ function render(){
     const action = i<0 ? '<button class="ok" onclick="complete()">Done</button>'
       : i===0 ? '<button onclick="callNext()">Call</button>'
       : `<button class="alt" onclick="skipOne(${t.n})">Skip</button>`;
-    return `<tr><td>${code(t.n)}</td><td><span class="pill">${status}</span></td><td>${i<0?'-':'~ '+(i+1)*d.settings.mins+' min'}</td><td>${action}</td></tr>`;
-  }).join('') + '</table>';
+    return `<tr><td>${code(t.n)}</td><td><span class="pill ${status==='Serving'?'serving':status==='Next Up'?'next':''}">${status}</span></td><td>${i<0?'-':'~ '+(i+1)*d.settings.mins+' min'}</td><td>${action}</td></tr>`;
+  }).join('') + '</table>' + (list.length ? '' : '<p class="empty">🎉 No one is waiting right now</p>');
 }
 </script>
 </body>
