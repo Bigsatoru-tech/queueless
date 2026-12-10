@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@700&family=Roboto&family=Roboto+Mono:wght@700&display=swap');
+*{box-sizing:border-box;margin:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f3f4fd;color:#111b45}
+.side{position:fixed;inset:0 auto 0 0;width:210px;background:#111a3e;padding:20px 12px}
+.side b{display:block;color:#fff;font-size:22px;margin:0 10px 24px}
+.side a{display:block;color:#cfd6f5;padding:12px;border-radius:8px;text-decoration:none}
+.side a.on{background:#2563ff;color:#fff}
+main{margin-left:210px;padding:24px}
+h1{font-size:24px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+.box{background:#fff;border:1px solid #e2e5f5;border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
+.box strong{display:block;font-size:28px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #eceefa}
+button{background:#2563ff;color:#fff;border:0;border-radius:8px;padding:10px 16px;margin:0 6px 6px 0;cursor:pointer;font:inherit}
+button.alt{background:#e8ebfb;color:#111b45}
+button.ok{background:#16a870}
+input{display:block;width:100%;max-width:360px;padding:10px;margin:4px 0 12px;border:1px solid #cdd2ee;border-radius:8px;font:inherit}
+.phone{max-width:390px;margin:auto;padding:20px;text-align:center}
+.ticket{background:#1d45d8;color:#fff;border-radius:14px;padding:24px;margin:16px 0}
+.ticket strong{font-size:52px;display:block}
+.screen{background:#102a8c;color:#fff;min-height:100vh;text-align:center;padding:6vh 4vw}
+.screen strong{display:block;font-size:18vw}
+.screen p{font-size:4vw}
+@media(max-width:700px){.side{position:static;width:auto}.side a{display:inline-block}main{margin:0;padding:14px}}
+.ico{width:22px;height:22px;vertical-align:middle;margin-right:14px;flex:none}
+.logo{width:44px;height:44px;vertical-align:middle;flex:none}
+.side b span{margin-left:8px;vertical-align:middle}
+@media(min-width:701px){
+  .side{width:72px;overflow:hidden;white-space:nowrap;transition:width .25s;z-index:5}
+  .side:hover{width:220px}
+  .side b{margin:0 0 24px 2px}
+  .side span{opacity:0;transition:opacity .2s}
+  .side:hover span{opacity:1}
+  main{margin-left:72px}
+}
+body,button,input{font-family:Arial,Roboto,sans-serif}
+h1,h2,.side b,button{font-family:'Arial Rounded MT Bold',Nunito,sans-serif}
+.box strong,.ticket strong,.screen strong{font-family:'Arial Black','Archivo Black',sans-serif}
+td:first-child,.screen p#next{font-family:Consolas,'Roboto Mono',monospace}
+em{font-style:normal;color:#2563ff}
+.app{max-width:400px;margin:auto;padding:18px;background:#fff;min-height:100vh;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:bold}
+.top summary{list-style:none;font-size:28px;cursor:pointer}
+.hero{width:100%;border-radius:10px;margin:14px 0}
+.app h1{font-size:32px}
+.app .ticket{font-size:20px;background:linear-gradient(135deg,#1d45d8,#2f63ff)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair b{display:block;font-size:26px}
+.steps{display:flex;justify-content:space-between;margin:10px 0;font-size:13px}
+.steps span::before{content:'✓';display:block;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:#dfe3f7;color:#fff;line-height:24px}
+.steps span.done::before{background:#2563ff}
+.note{background:#e8ebfb;color:#1d45d8;border-radius:12px;padding:16px;margin:14px 0;font-weight:bold}
+.wide{width:100%}
+.stat{display:flex;align-items:center;gap:14px;margin:0}
+.stat i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#e6edff;color:#2563ff}
+.stat i .ico{margin:0;width:28px;height:28px}
+.stat:nth-child(2) i{background:#efe8ff;color:#7c3aed}
+.stat:nth-child(4) i{background:#e0f7ee;color:#16a870}
+.cols{display:grid;grid-template-columns:2.2fr 1fr;gap:16px}
+.cols button{padding:8px 14px}
+.actions button{display:block;width:100%;padding:13px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between}
+.pill{background:#e3e9ff;color:#1d45d8;border-radius:8px;padding:4px 10px;font-size:13px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}

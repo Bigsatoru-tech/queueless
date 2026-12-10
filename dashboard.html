@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<h1>Welcome back, Admin!</h1>
+<p>Here's what's happening with your queue today.</p><br>
+<div class="grid" id="s"></div>
+<div class="cols">
+  <div class="box"><div class="row"><h3>Current Queue</h3><a href="manage.html">View All →</a></div><div id="q"></div></div>
+  <div class="box actions"><h3>Quick Actions</h3><br>
+    <button onclick="callNext()">▶ Call Next Customer</button>
+    <button class="alt" onclick="skip()">⏩ Skip Ticket</button>
+    <button class="alt" onclick="complete()">✔ Complete Ticket</button>
+    <button class="alt" onclick="share()">🔗 Share Queue Link</button>
+  </div>
+</div>
+<div class="box"><h3>Queue Analytics (sample)</h3>
+  <svg viewBox="0 0 600 100" width="100%"><polyline fill="none" stroke="#2563ff" stroke-width="3" points="5,85 90,75 175,50 260,50 345,62 430,42 515,60 595,20"/></svg>
+</div>
+</main>
+<script src="app.js"></script>
+<script>
+sidebar('dashboard');
+const $ = id => document.getElementById(id);
+const card = (label,value,path) => `<div class="box stat"><i>${svg(path)}</i><div>${label}<strong>${value}</strong></div></div>`;
+function share(){ prompt('Copy this queue link:', new URL('customer.html', location.href).href); }
+function render(){
+  const d=load(), w=by(d,'waiting'), now=by(d,'serving');
+  $('s').innerHTML =
+    card('Customers in Queue', w.length, 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 11a3 3 0 100-6M18 14a6 6 0 014 6') +
+    card('Next Ticket', w[0]?code(w[0].n):'None', 'M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4zM14 7v10') +
+    card('Est. Wait Time', '~ '+w.length*d.settings.mins+' min', 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2') +
+    card("Today's Served", by(d,'done').length, 'M5 20V11M12 20V4M19 20v-6');
+  const list = [...now, ...w].slice(0,5);
+  $('q').innerHTML = '<table><tr><th>Ticket</th><th>Status</th><th>Wait</th><th>Action</th></tr>' + list.map(t => {
+    const i = w.indexOf(t);
+    const status = i<0 ? 'Serving' : i===0 ? 'Next Up' : 'Waiting';
+    const action = i<0 ? '<button class="ok" onclick="complete()">Done</button>'
+      : i===0 ? '<button onclick="callNext()">Call</button>'
+      : `<button class="alt" onclick="skipOne(${t.n})">Skip</button>`;
+    return `<tr><td>${code(t.n)}</td><td><span class="pill">${status}</span></td><td>${i<0?'-':'~ '+(i+1)*d.settings.mins+' min'}</td><td>${action}</td></tr>`;
+  }).join('') + '</table>';
+}
+</script>
+</body>

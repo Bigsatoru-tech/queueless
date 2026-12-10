@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Display</title>
+<link rel="stylesheet" href="style.css">
+<body class="screen">
+<h2>QueueLess</h2>
+<p>Now serving</p><strong id="now"></strong>
+<p id="next"></p>
+<script src="app.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function render(){ const d=load(), s=by(d,'serving')[0];
+  $('now').textContent = s ? code(s.n) : '---';
+  $('next').textContent = 'Up next: ' + (by(d,'waiting').slice(0,3).map(t=>code(t.n)).join('   ') || 'none'); }
+</script>
+</body>

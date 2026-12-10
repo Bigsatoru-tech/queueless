@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Settings</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<h1>Settings</h1>
+<div class="box">
+<label>Business name<input id="name"></label>
+<label>Average service time (minutes)<input id="mins" type="number" min="1"></label>
+<button onclick="store()">Save settings</button> <span id="msg"></span>
+</div>
+</main>
+<script src="app.js"></script>
+<script>
+sidebar('settings');
+const $ = id => document.getElementById(id);
+function render(){ const s=load().settings; $('name').value=s.name; $('mins').value=s.mins; }
+function store(){ const d=load(); d.settings={name:$('name').value, mins:+$('mins').value||1}; save(d); $('msg').textContent='Saved'; }
+</script>
+</body>

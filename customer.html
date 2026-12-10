@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="app">
+  <div class="top"><span id="brand"></span>
+    <details><summary>☰</summary><a href="#" onclick="leave()">Leave queue</a></details></div>
+  <img class="hero" src="hero.png" alt="People waiting in a queue">
+  <h1>Join the Queue<br>in <em>Seconds</em></h1>
+  <p>Get your digital ticket and know your place in line.</p>
+  <div class="ticket">🎟️ Your Ticket<strong id="t"></strong></div>
+  <div class="box pair">
+    <div>👥 Your Position<b id="pos"></b></div>
+    <div>🕒 Est. Waiting Time<b id="wait"></b></div>
+  </div>
+  <div class="steps"><span id="s1">In Queue</span><span id="s2">Next Up</span><span id="s3">Being Served</span></div>
+  <div class="note" id="info"></div>
+  <button class="wide" id="j" onclick="take()">Join the queue</button>
+  <button class="wide alt" id="l" onclick="leave()">Leave Queue</button>
+</div>
+<script src="app.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const mine = () => +sessionStorage.getItem('mine');
+$('brand').innerHTML = LOGO + ' Queue<em>Less</em>';
+function take(){ sessionStorage.setItem('mine', join()); render(); }
+function leave(){ const d=load(); d.tickets=d.tickets.filter(t => t.n!==mine()); sessionStorage.removeItem('mine'); save(d); }
+function render(){
+  const d=load(), t=d.tickets.find(t => t.n===mine()), p=by(d,'waiting').indexOf(t)+1;
+  $('t').textContent = t ? code(t.n) : '----';
+  $('pos').textContent = p ? '#'+p : '-';
+  $('wait').textContent = p ? '~ '+p*d.settings.mins+' min' : '-';
+  $('s1').className = t ? 'done' : '';
+  $('s2').className = p===1 || t?.status==='serving' ? 'done' : '';
+  $('s3').className = t?.status==='serving' ? 'done' : '';
+  $('info').textContent = !t ? 'Join to get your ticket' : t.status==='serving' ? "🔔 It's your turn!" :
+    t.status==='waiting' ? '🔔 Keep this page open to see your turn' : 'Ticket '+t.status;
+  $('j').hidden = !!t; $('l').hidden = !t;
+}
+</script>
+</body>

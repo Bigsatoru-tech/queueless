@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Analytics</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<h1>Analytics</h1>
+<div class="grid" id="s"></div>
+</main>
+<script src="app.js"></script>
+<script>
+sidebar('analytics');
+const $ = id => document.getElementById(id);
+function render(){ const d=load(); $('s').innerHTML=stat('Total tickets',d.tickets.length)+stat('Served',by(d,'done').length)+stat('Skipped',by(d,'skipped').length); }
+</script>
+</body>

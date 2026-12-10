@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Manage Queue</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<h1>Manage Queue</h1>
+<button onclick="callNext()">Call next</button>
+<button class="ok" onclick="complete()">Complete</button>
+<button class="alt" onclick="skip()">Skip</button>
+<button class="alt" onclick="togglePause()" id="p"></button>
+<button class="alt" onclick="restart()">Start new queue</button>
+<div class="box">Now serving<strong id="now"></strong></div>
+<h2>Waiting</h2><div class="box" id="w"></div>
+<h2>Completed and skipped</h2><div class="box" id="h"></div>
+</main>
+<script src="app.js"></script>
+<script>
+sidebar('manage');
+const $ = id => document.getElementById(id);
+function restart(){ if(confirm('Clear all tickets and start again?')) save({...load(), tickets:[], paused:false}); }
+function render(){ const d=load(), s=by(d,'serving')[0];
+  $('now').textContent = s ? code(s.n) : 'Nobody';
+  $('p').textContent = d.paused ? 'Resume queue' : 'Pause queue';
+  $('w').innerHTML = rows(by(d,'waiting'));
+  $('h').innerHTML = rows(d.tickets.filter(t => t.status==='done' || t.status==='skipped')); }
+</script>
+</body>
