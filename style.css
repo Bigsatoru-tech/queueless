@@ -96,3 +96,28 @@ em{font-style:normal;color:#2563ff}
 .pill.next{background:#2563ff;color:#fff}
 .pill.serving{background:#d9f6ea;color:#047857}
 .empty{text-align:center;color:#8b91b5;padding:40px 0}
+h1,h2{font-family:'Arial Rounded MT Bold',Nunito,sans-serif}
+main .box{border-radius:18px;box-shadow:0 6px 18px #111a3e0f}
+main button{border-radius:12px;font-weight:700}
+main button:not(.alt):not(.ok){background:linear-gradient(135deg,#2f6bff,#1b2fa8)}
+main button.ok{background:linear-gradient(135deg,#2dd4a0,#047857)}
+main button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* Manage Queue */
+.box:has(>#now){background:linear-gradient(135deg,#2f6bff,#0b1560);color:#fff;text-align:center;padding:24px;font:700 14px 'Arial Rounded MT Bold',Nunito,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.box>#now{font:700 44px 'Arial Rounded MT Bold',Nunito,sans-serif;text-transform:none}
+#h{max-height:340px;overflow:auto}
+#w table,#h table{border-collapse:separate;border-spacing:0 8px}
+#w th,#h th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#8b91b5;border:0}
+#w td,#h td{background:#f6f7ff;border:0}
+#w td:first-child,#h td:first-child{border-radius:12px 0 0 12px;font:700 17px 'Arial Rounded MT Bold',Nunito,sans-serif;color:#1d45d8}
+#w td:last-child,#h td:last-child{border-radius:0 12px 12px 0}
+.pill.done{background:#d9f6ea;color:#047857}
+.pill.skipped{background:#fff0d6;color:#a15c00}
+
+/* Settings */
+main:has(#mins) .box{max-width:560px;padding:28px;border-top:5px solid #2563ff}
+main:has(#mins) label{font:700 14px 'Arial Rounded MT Bold',Nunito,sans-serif;color:#6870a0}
+main:has(#mins) input{max-width:none;background:#f6f7ff;border-radius:12px;padding:13px;margin:8px 0 18px}
+main:has(#mins) input:focus{outline:2px solid #2563ff;background:#fff}
+main:has(#mins) button{width:100%;padding:13px}

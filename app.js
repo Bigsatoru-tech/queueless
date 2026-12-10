@@ -31,11 +31,14 @@ addEventListener('DOMContentLoaded', () => {
   const title = document.querySelector('.screen h2');
   if (title) title.innerHTML = LOGO + ' QueueLess';
 });
-const stat = (label,v) => `<div class="box">${label}<strong>${v}</strong></div>`;
+const stat = (label,v,path) => `<div class="box stat">${path?`<i>${svg(path)}</i>`:''}<div>${label}<strong>${v}</strong></div></div>`;
 function stats(){ const d=load(), w=by(d,'waiting');
   return stat('Waiting',w.length) + stat('Next ticket',w[0]?code(w[0].n):'None') +
   stat('Est. wait',w.length*d.settings.mins+' min') + stat('Served',by(d,'done').length); }
-function rows(list){ return '<table><tr><th>Ticket</th><th>Status</th></tr>' +
-  (list.map(t=>`<tr><td>${code(t.n)}</td><td>${t.status}</td></tr>`).join('') || '<tr><td colspan="2">No tickets yet</td></tr>') + '</table>'; }
+function rows(list){
+  if(!list.length) return '<p class="empty">🎫 No tickets here yet</p>';
+  return '<table><tr><th>Ticket</th><th>Status</th></tr>' + list.map(t =>
+    `<tr><td>${code(t.n)}</td><td><span class="pill ${t.status}">${t.status}</span></td></tr>`).join('') + '</table>';
+}
 addEventListener('storage', () => render());
 addEventListener('DOMContentLoaded', () => render());

@@ -12,6 +12,9 @@
 <script>
 sidebar('analytics');
 const $ = id => document.getElementById(id);
-function render(){ const d=load(); $('s').innerHTML=stat('Total tickets',d.tickets.length)+stat('Served',by(d,'done').length)+stat('Skipped',by(d,'skipped').length); }
+function render(){ const d=load(); $('s').innerHTML =
+  stat('Total Tickets', d.tickets.length, 'M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4zM14 7v10') +
+  stat('Served', by(d,'done').length, 'M5 12l5 5 9-10') +
+  stat('Skipped', by(d,'skipped').length, 'M5 5l8 7-8 7zM18 5v14'); }
 </script>
 </body>
