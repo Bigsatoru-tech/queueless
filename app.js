@@ -14,7 +14,7 @@ function complete(){ const d=load(); finish(d,'done'); save(d); }
 function skip(){ const d=load(); finish(d,'skipped'); save(d); }
 function togglePause(){ const d=load(); d.paused=!d.paused; save(d); }
 const svg = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const LOGO = '<svg class="logo" viewBox="0 0 48 48" fill="none" stroke="#2563ff" stroke-width="9"><circle cx="22" cy="22" r="15"/><path d="M27 27L42 42" stroke-linecap="round"/></svg>';
+const LOGO = '<svg class="logo" viewBox="0 0 48 48"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f6bff"/><stop offset="1" stop-color="#0b1560"/></linearGradient></defs><circle cx="23" cy="23" r="22" fill="url(#qg)"/><circle cx="23" cy="22" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 28Q34 38 44 39" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#fff"><circle cx="18" cy="22" r="2"/><circle cx="23" cy="22" r="2"/><circle cx="28" cy="22" r="2"/></g></svg>';
 function sidebar(page){
   const links = [
     ['dashboard','Dashboard','M3 11l9-8 9 8M5 10v10h14V10'],

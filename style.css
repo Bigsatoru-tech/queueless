@@ -63,3 +63,15 @@ em{font-style:normal;color:#2563ff}
 .row{display:flex;justify-content:space-between}
 .pill{background:#e3e9ff;color:#1d45d8;border-radius:8px;padding:4px 10px;font-size:13px}
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
+#brand,.side b{font-family:'Arial Rounded MT Bold',Nunito,sans-serif}
+
+.top details{position:relative}
+.top details a{position:absolute;right:0;top:44px;white-space:nowrap;background:#111a3e;color:#fff;text-decoration:none;font:700 15px Roboto,Arial,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 8px 20px #111a3e44}
+
+.app{background:linear-gradient(180deg,#fff 40%,#e8edff);font-family:Roboto,Arial,sans-serif}
+.app .ticket{position:relative;padding:20px;border-radius:20px;background:linear-gradient(135deg,#2f6bff,#0b1560);box-shadow:0 10px 24px #0b156055}
+.ticket::before,.ticket::after{content:'';position:absolute;top:52px;width:24px;height:24px;border-radius:50%;background:#fff}
+.ticket::before{left:-12px}
+.ticket::after{right:-12px}
+.ticket .label{display:flex;justify-content:center;align-items:center;gap:8px;font:700 15px Roboto,Arial,sans-serif;letter-spacing:2px;padding-bottom:14px;border-bottom:2px dashed #ffffff66}
+.app .ticket strong{font:700 56px 'Arial Rounded MT Bold',Nunito,sans-serif;letter-spacing:4px;margin-top:10px}

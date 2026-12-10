@@ -10,7 +10,10 @@
   <img class="hero" src="hero.png" alt="People waiting in a queue">
   <h1>Join the Queue<br>in <em>Seconds</em></h1>
   <p>Get your digital ticket and know your place in line.</p>
-  <div class="ticket">🎟️ Your Ticket<strong id="t"></strong></div>
+  <div class="ticket">
+  <div class="label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM14 6v12"/></svg> YOUR TICKET</div>
+  <strong id="t"></strong>
+</div>
   <div class="box pair">
     <div>👥 Your Position<b id="pos"></b></div>
     <div>🕒 Est. Waiting Time<b id="wait"></b></div>
@@ -29,7 +32,7 @@ function take(){ sessionStorage.setItem('mine', join()); render(); }
 function leave(){ const d=load(); d.tickets=d.tickets.filter(t => t.n!==mine()); sessionStorage.removeItem('mine'); save(d); }
 function render(){
   const d=load(), t=d.tickets.find(t => t.n===mine()), p=by(d,'waiting').indexOf(t)+1;
-  $('t').textContent = t ? code(t.n) : '----';
+  $('t').textContent = t ? code(t.n) : 'A···';
   $('pos').textContent = p ? '#'+p : '-';
   $('wait').textContent = p ? '~ '+p*d.settings.mins+' min' : '-';
   $('s1').className = t ? 'done' : '';
