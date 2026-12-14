@@ -18,8 +18,11 @@
   <div class="forgot"><a href="#" onclick="alert('Password reset coming soon');return false">Forgot password?</a></div>
   <p class="err" id="err"></p>
   <button class="wide" onclick="logIn()">Log in</button>
+    <p class="switch">Don't have an account? <a href="signup.html">Create account</a></p>
   <small>For business owners and staff</small>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -30,12 +33,13 @@ function toggle(){
   $('pass').type = show ? 'text' : 'password';
   $('eye').textContent = show ? 'Hide' : 'Show';
 }
-function logIn(){
+async function logIn(){
   const email = $('email').value.trim(), pass = $('pass').value;
+  $('err').textContent = '';
   if(!/^\S+@\S+\.\S+$/.test(email)) return $('err').textContent = 'Enter a valid email address';
   if(pass.length < 6) return $('err').textContent = 'Password must be at least 6 characters';
-  // TODO (backend): send email + password to the login API here
-  // and only continue if the server says they are correct.
+  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if(error) return $('err').textContent = error.message;
   location.href = 'dashboard.html';
 }
 addEventListener('keydown', e => { if(e.key === 'Enter') logIn(); });

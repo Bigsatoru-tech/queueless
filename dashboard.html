@@ -15,15 +15,27 @@
     <button class="alt" onclick="skip()">⏩ Skip Ticket</button>
     <button class="alt" onclick="complete()">✔ Complete Ticket</button>
     <button class="alt" onclick="share()">🔗 Share Queue Link</button>
+    <button class="alt" onclick="shareTv()">📺 Share TV Screen Link</button>
   </div>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 sidebar('dashboard');
 const $ = id => document.getElementById(id);
 const card = (label,value,path) => `<div class="box stat"><i>${svg(path)}</i><div>${label}<strong>${value}</strong></div></div>`;
-function share(){ prompt('Copy this queue link:', new URL('customer.html', location.href).href); }
+async function share(){
+  const url = new URL('customer.html?b='+BID, location.href).href;
+  try{ await navigator.clipboard.writeText(url); alert('Link copied:\n'+url); }
+  catch(e){ prompt('Copy this queue link:', url); }
+}
+async function shareTv(){
+  const url = new URL('display.html?b='+BID, location.href).href;
+  try{ await navigator.clipboard.writeText(url); alert('TV screen link copied:\n'+url); }
+  catch(e){ prompt('Copy this TV screen link:', url); }
+}
 function render(){
   const d=load(), w=by(d,'waiting'), now=by(d,'serving');
   $('s').innerHTML =

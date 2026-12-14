@@ -12,11 +12,14 @@
 <button onclick="store()">Save settings</button> <span id="msg"></span>
 </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 sidebar('settings');
 const $ = id => document.getElementById(id);
-function render(){ const s=load().settings; $('name').value=s.name; $('mins').value=s.mins; }
-function store(){ const d=load(); d.settings={name:$('name').value, mins:+$('mins').value||1}; save(d); $('msg').textContent='Saved'; }
+let filled = false;
+function render(){ if(filled) return; filled = true; const s=load().settings; $('name').value=s.name; $('mins').value=s.mins; }
+async function store(){ await saveSettings($('name').value, +$('mins').value || 1); $('msg').textContent='Saved'; }
 </script>
 </body>

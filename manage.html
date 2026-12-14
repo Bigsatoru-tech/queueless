@@ -15,11 +15,13 @@
 <h2>Waiting</h2><div class="box" id="w"></div>
 <h2>Completed and skipped</h2><div class="box" id="h"></div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 sidebar('manage');
 const $ = id => document.getElementById(id);
-function restart(){ if(confirm('Clear all tickets and start again?')) save({...load(), tickets:[], paused:false}); }
+function restart(){ if(confirm('Clear all tickets and start again?')) restartQueue(); }
 function render(){ const d=load(), s=by(d,'serving')[0];
   $('now').textContent = s ? code(s.n) : 'Nobody';
   $('p').textContent = d.paused ? 'Resume queue' : 'Pause queue';

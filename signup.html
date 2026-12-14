@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Sign up</title>
+<link rel="stylesheet" href="style.css">
+<body class="login">
+<div class="card">
+  <div class="brand" id="brand"></div>
+  <h1>Create your account</h1>
+  <p>Set up a queue for your business</p>
+  <label>Business name<input id="bname" type="text" placeholder="e.g. Sunrise Salon"></label>
+  <label>Email<input id="email" type="email" placeholder="you@business.com" autocomplete="username"></label>
+  <label>Password
+    <div class="pw">
+      <input id="pass" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+      <span id="eye" onclick="toggle()">Show</span>
+    </div>
+  </label>
+  <p class="err" id="err"></p>
+  <button class="wide" id="go" onclick="signUp()">Create account</button>
+  <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+  <small>For business owners and staff</small>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function render(){}
+$('brand').innerHTML = LOGO + '<span>Queue<em>Less</em></span>';
+function toggle(){
+  const show = $('pass').type === 'password';
+  $('pass').type = show ? 'text' : 'password';
+  $('eye').textContent = show ? 'Hide' : 'Show';
+}
+async function signUp(){
+  const name = $('bname').value.trim(), email = $('email').value.trim(), pass = $('pass').value;
+  $('err').textContent = '';
+  if(!name) return $('err').textContent = 'Enter your business name';
+  if(!/^\S+@\S+\.\S+$/.test(email)) return $('err').textContent = 'Enter a valid email address';
+  if(pass.length < 6) return $('err').textContent = 'Password must be at least 6 characters';
+
+  $('go').disabled = true; $('go').textContent = 'Creating...';
+  const { data, error } = await sb.auth.signUp({ email, password: pass });
+  if(error || !data.session){
+    $('go').disabled = false; $('go').textContent = 'Create account';
+    return $('err').textContent = error ? error.message : 'Turn off "Confirm email" in Supabase first';
+  }
+  // the database fills in owner_id automatically from the logged-in user
+  const { error: bizErr } = await sb.from('businesses').insert({ name });
+  if(bizErr){
+    $('go').disabled = false; $('go').textContent = 'Create account';
+    return $('err').textContent = bizErr.message;
+  }
+  location.href = 'dashboard.html';
+}
+addEventListener('keydown', e => { if(e.key === 'Enter') signUp(); });
+</script>
+</body>

@@ -23,15 +23,18 @@
   <button class="wide" id="j" onclick="take()">Join the queue</button>
   <button class="wide alt" id="l" onclick="leave()">Leave Queue</button>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const mine = () => +sessionStorage.getItem('mine');
 $('brand').innerHTML = LOGO + ' Queue<em>Less</em>';
-function take(){ sessionStorage.setItem('mine', join()); render(); }
-function leave(){ const d=load(); d.tickets=d.tickets.filter(t => t.n!==mine()); sessionStorage.removeItem('mine'); save(d); }
+const mine = d => d.tickets.filter(t => t.mine === ME).pop();   // my latest ticket
+function take(){ return join(); }
+function leave(){ const t = mine(load()); if(t && (t.status==='waiting' || t.status==='serving')) return leaveMine(t.id); }
 function render(){
-  const d=load(), t=d.tickets.find(t => t.n===mine()), p=by(d,'waiting').indexOf(t)+1;
+  const d=load(), t=mine(d), p=by(d,'waiting').indexOf(t)+1;
+  const active = t && (t.status==='waiting' || t.status==='serving');
   $('t').textContent = t ? code(t.n) : 'A···';
   $('pos').textContent = p ? '#'+p : '-';
   $('wait').textContent = p ? '~ '+p*d.settings.mins+' min' : '-';
@@ -39,8 +42,8 @@ function render(){
   $('s2').className = p===1 || t?.status==='serving' ? 'done' : '';
   $('s3').className = t?.status==='serving' ? 'done' : '';
   $('info').textContent = !t ? 'Join to get your ticket' : t.status==='serving' ? "🔔 It's your turn!" :
-    t.status==='waiting' ? '🔔 Keep this page open to see your turn' : 'Ticket '+t.status;
-  $('j').hidden = !!t; $('l').hidden = !t;
+    t.status==='waiting' ? '🔔 Keep this page open to see your turn' : 'Ticket '+t.status+'. Join again if you need to.';
+  $('j').hidden = !!active; $('l').hidden = !active;
 }
 </script>
 </body>
