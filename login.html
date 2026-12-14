@@ -24,7 +24,7 @@
 <script>
 const $ = id => document.getElementById(id);
 function render(){}
-$('brand').innerHTML = LOGO + ' Queue<em>Less</em>';
+$('brand').innerHTML = LOGO + '<span>Queue<em>Less</em></span>';
 function toggle(){
   const show = $('pass').type === 'password';
   $('pass').type = show ? 'text' : 'password';
