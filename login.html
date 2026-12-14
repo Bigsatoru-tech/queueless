@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueLess Login</title>
+<link rel="stylesheet" href="style.css">
+<body class="login">
+<div class="card">
+  <div class="brand" id="brand"></div>
+  <h1>Welcome back</h1>
+  <p>Log in to manage your queue</p>
+  <label>Email<input id="email" type="email" placeholder="you@business.com" autocomplete="username"></label>
+  <label>Password
+    <div class="pw">
+      <input id="pass" type="password" placeholder="Your password" autocomplete="current-password">
+      <span id="eye" onclick="toggle()">Show</span>
+    </div>
+  </label>
+  <div class="forgot"><a href="#" onclick="alert('Password reset coming soon');return false">Forgot password?</a></div>
+  <p class="err" id="err"></p>
+  <button class="wide" onclick="logIn()">Log in</button>
+  <small>For business owners and staff</small>
+</div>
+<script src="app.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function render(){}
+$('brand').innerHTML = LOGO + ' Queue<em>Less</em>';
+function toggle(){
+  const show = $('pass').type === 'password';
+  $('pass').type = show ? 'text' : 'password';
+  $('eye').textContent = show ? 'Hide' : 'Show';
+}
+function logIn(){
+  const email = $('email').value.trim(), pass = $('pass').value;
+  if(!/^\S+@\S+\.\S+$/.test(email)) return $('err').textContent = 'Enter a valid email address';
+  if(pass.length < 6) return $('err').textContent = 'Password must be at least 6 characters';
+  // TODO (backend): send email + password to the login API here
+  // and only continue if the server says they are correct.
+  location.href = 'dashboard.html';
+}
+addEventListener('keydown', e => { if(e.key === 'Enter') logIn(); });
+</script>
+</body>

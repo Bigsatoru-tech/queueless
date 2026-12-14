@@ -121,3 +121,19 @@ main:has(#mins) label{font:700 14px 'Arial Rounded MT Bold',Nunito,sans-serif;co
 main:has(#mins) input{max-width:none;background:#f6f7ff;border-radius:12px;padding:13px;margin:8px 0 18px}
 main:has(#mins) input:focus{outline:2px solid #2563ff;background:#fff}
 main:has(#mins) button{width:100%;padding:13px}
+body.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#e8edff,#c9d4ff 55%,#b3c2fb)}
+.login .card{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:32px 28px;text-align:center;box-shadow:0 20px 50px #0b156040}
+.login .brand{display:flex;justify-content:center;align-items:center;gap:8px;font:700 28px 'Arial Rounded MT Bold',Nunito,sans-serif;margin-bottom:22px}
+.login h1{font-size:30px;margin-bottom:6px}
+.login p{color:#6870a0;margin-bottom:22px}
+.login label{display:block;text-align:left;font:700 14px 'Arial Rounded MT Bold',Nunito,sans-serif;color:#6870a0}
+.login input{max-width:none;background:#f6f7ff;border-radius:14px;padding:14px;margin:8px 0 16px;font-size:16px}
+.login input:focus{outline:2px solid #2563ff;background:#fff}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw span{position:absolute;right:14px;top:22px;font:700 13px Roboto,Arial,sans-serif;color:#2563ff;cursor:pointer}
+.forgot{text-align:right;margin:-6px 0 18px}
+.forgot a{color:#2563ff;font:700 14px Roboto,Arial,sans-serif;text-decoration:none}
+.login .err{color:#d93025;margin:0 0 12px;min-height:18px;font-size:14px}
+.login button.wide{padding:15px;font-size:17px;border-radius:14px;margin:0 0 18px;background:linear-gradient(135deg,#2f6bff,#1b2fa8);box-shadow:0 10px 22px #2563ff55}
+.login small{color:#8b91b5}
