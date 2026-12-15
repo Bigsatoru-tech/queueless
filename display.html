@@ -5,15 +5,50 @@
 <link rel="stylesheet" href="style.css">
 <body class="screen">
 <h2>QueueLess</h2>
-<p>Now serving</p><strong id="now"></strong>
-<p id="next"></p>
+<section class="tv">
+  <div class="biz" id="biz"></div>
+  <div class="label">Now serving</div>
+  <div class="now empty" id="now">– – –</div>
+  <div class="state" id="state"></div>
+  <div class="upnext"><span>Up next</span><div id="next"></div></div>
+</section>
+<footer class="join">
+  <div class="qr" id="qr"></div>
+  <div class="joininfo">
+    <b>Join the queue</b>
+    <span>Scan with your phone camera</span>
+  </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="qr.js"></script>
 <script src="app.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-function render(){ const d=load(), s=by(d,'serving')[0];
-  $('now').textContent = s ? code(s.n) : '---';
-  $('next').textContent = 'Up next: ' + (by(d,'waiting').slice(0,3).map(t=>code(t.n)).join('   ') || 'none'); }
+let lastNow = null, qrDone = false;
+function render(){
+  const d = load(), s = by(d,'serving')[0], w = by(d,'waiting');
+  $('biz').textContent = d.settings.name;
+
+  const val = s ? code(s.n) : '– – –';
+  if(val !== lastNow){
+    const el = $('now');
+    el.textContent = val;
+    el.classList.toggle('empty', !s);
+    el.classList.remove('bump'); void el.offsetWidth;   // restart the animation
+    if(s) el.classList.add('bump');
+    lastNow = val;
+  }
+  $('state').textContent = d.paused ? 'Queue paused. Please wait.' : (!s && !w.length ? 'No one in the queue right now' : '');
+  $('next').innerHTML = w.length
+    ? w.slice(0,3).map(t => `<span class="chip">${code(t.n)}</span>`).join('')
+    : '<span class="chip none">No one waiting</span>';
+
+  // QR code: built once, from this business's own link
+  if(!qrDone && BID && window.QueueQR){
+    $('qr').innerHTML = QueueQR.svg(new URL('customer.html?b=' + BID, location.href).href);
+    qrDone = true;
+  }
+}
 </script>
 </body>
