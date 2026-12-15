@@ -140,3 +140,26 @@ body.login{min-height:100vh;display:grid;place-items:center;padding:20px;backgro
 .login .switch{margin:0 0 14px;font-size:15px}
 .login .switch a{color:#2563ff;font-weight:700;text-decoration:none}
 .login .switch a:hover{text-decoration:underline}
+/* ===== Mobile floating menu pill ===== */
+@media(max-width:700px){
+  .side{
+    position:fixed;top:12px;left:12px;right:auto;bottom:auto;
+    width:176px;max-height:56px;overflow:hidden;z-index:50;
+    padding:0;background:#2563ff;border-radius:28px;
+    box-shadow:0 8px 24px #0b156055;
+    transition:width .35s cubic-bezier(.4,0,.2,1),max-height .35s cubic-bezier(.4,0,.2,1),border-radius .35s,background-color .3s;
+  }
+  .side.open{width:236px;max-height:360px;border-radius:22px;background:#111a3e}
+  .side b{display:flex;align-items:center;margin:0;padding:6px 14px 6px 6px;height:56px;cursor:pointer;font-size:19px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .side b .logo{width:40px;height:40px}
+  .side b span{margin-left:8px}
+  .side a{display:flex;align-items:center;margin:0 10px;padding:12px;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,background .2s}
+  .side a:last-of-type{margin-bottom:10px}
+  .side.open a{opacity:1;transform:none}
+  .side.open a:nth-of-type(1){transition-delay:.10s}
+  .side.open a:nth-of-type(2){transition-delay:.14s}
+  .side.open a:nth-of-type(3){transition-delay:.18s}
+  .side.open a:nth-of-type(4){transition-delay:.22s}
+  .side.open a:nth-of-type(5){transition-delay:.26s}
+  main{padding-top:84px}
+}

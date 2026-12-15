@@ -78,6 +78,10 @@ function sidebar(page){
   ];
   document.body.insertAdjacentHTML('afterbegin', `<nav class="side"><b>${LOGO}<span>QueueLess</span></b>` +
     links.map(([f,l,d]) => `<a class="${f===page?'on':''}" href="${f}.html"${f==='login'?' onclick="logOut();return false"':''}>${svg(d)}<span>${l}</span></a>`).join('') + '</nav>');
+        links.map(([f,l,d]) => `<a class="${f===page?'on':''}" href="${f}.html"${f==='login'?' onclick="logOut();return false"':''}>${svg(d)}<span>${l}</span></a>`).join('') + '</nav>';
+  const nav = document.querySelector('.side');
+  nav.querySelector('b').addEventListener('click', e => { e.stopPropagation(); nav.classList.toggle('open'); });
+  document.addEventListener('click', e => { if(!nav.contains(e.target)) nav.classList.remove('open'); });
 }
 addEventListener('DOMContentLoaded', () => {
   document.querySelector('.phone')?.insertAdjacentHTML('afterbegin', `<h2>${LOGO} QueueLess</h2>`);
